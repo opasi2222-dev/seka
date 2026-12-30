@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-8EfNdl1pjrcl2XoxmbmBw+PtR31+GN9VHqUB+2yCfx8='; style-src 'sha256-3IVGQJDb6wFhoGjK23wYt3ZtCWeytXNib2tsU1g1P+0=' 'sha256-ik0YbWXDPea9viN+oXbHc7Un38viihpL8tL6pYmymIk='; connect-src https://seka.sekagames.org; form-action https://seka.sekagames.org/go/open https://t.me/seka_svara_bot">
 <meta name="theme-color" content="#041b15">
 <title>SEKA — Telegramda karta o‘yini · 30 000 bonus fishka</title>
 <meta name="description" content="SEKA o‘yinini Telegramda boshlang. Botlar bilan uch bosqichli mashg‘ulotni yakunlang va guruhga qo‘shiling. Bir martalik bonus — 30 000 fishka. 18+">
@@ -128,5 +129,135 @@ a:active{box-shadow:0 2px 0 #8c5e23;transform:translateY(2px)}
  <a lang="uz" href="https://t.me/seka_svara_bot?start=play_uz" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 2.9 1.7 10.7c-1.6.6-1.5 1.6-.3 2l5.2 1.7L18.8 6.6c.6-.4 1-.1.5.3L9.4 16l-.3 5c.6 0 .9-.3 1.3-.7l2.6-2.6 5.4 4c.9.5 1.7.2 1.9-1.1l3.3-16c.4-1.6-.5-2.2-1.7-1.7Z"/></svg>Telegramda o‘ynash</a>
  <a lang="ru" href="https://t.me/seka_svara_bot?start=play_ru" rel="noreferrer noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 2.9 1.7 10.7c-1.6.6-1.5 1.6-.3 2l5.2 1.7L18.8 6.6c.6-.4 1-.1.5.3L9.4 16l-.3 5c.6 0 .9-.3 1.3-.7l2.6-2.6 5.4 4c.9.5 1.7.2 1.9-1.1l3.3-16c.4-1.6-.5-2.2-1.7-1.7Z"/></svg>Играть в Telegram</a>
 </main>
+<template id="appearance"><style>
+*{box-sizing:border-box}
+html{background:#041b15;color:#f9f3df;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 21%,#196047 0,#0a3b2c 31%,transparent 68%),#041b15}
+main{width:min(100%,462px);min-height:100vh;min-height:100svh;margin:auto;position:relative;display:flex;flex-direction:column;justify-content:center;padding:max(env(safe-area-inset-top),16px) 21px max(env(safe-area-inset-bottom),14px);text-align:center}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.word{color:#ffdf93;font:700 26px/1 Georgia,serif;letter-spacing:.11em;display:flex;align-items:center;gap:7px}
+.word svg{height:27px;width:24px}
+.age{font-size:12px;border:1px solid #d8c3898a;border-radius:26px;padding:3px 6px;font-weight:650;color:#eedbae}
+.lang{display:flex;margin-left:auto;background:#00171094;border:1px solid #dcbd714d;border-radius:50px;padding:3px}
+.lang label{display:grid;place-items:center;width:44px;height:33px;border-radius:50px;color:#e3efdf;font-size:13px;font-weight:750;cursor:pointer}
+.radio{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0}
+#uz:checked~main label[for=uz],#ru:checked~main label[for=ru]{color:#10281a;background:#ffe0a1}
+#uz:checked~main [lang=ru],#ru:checked~main [lang=uz]{display:none}
+#uz:focus-visible~main label[for=uz],#ru:focus-visible~main label[for=ru],:focus-visible{outline:3px solid #ffefb0;outline-offset:3px}
+figure{margin:clamp(12px,3svh,29px) 0 12px;line-height:0}
+.hand{height:clamp(121px,22svh,207px);max-width:100%;width:auto}
+.eyebrow{display:flex;align-items:center;justify-content:center;color:#efcc86;text-transform:uppercase;letter-spacing:.18em;font-weight:670;font-size:11px;gap:12px}
+.eyebrow:before,.eyebrow:after{content:"";background:linear-gradient(90deg,transparent,#e6c583);height:1px;width:32px}
+.eyebrow:after{transform:rotate(180deg)}
+h1{margin:5px 0 10px;color:#ffdf9c;font:700 clamp(36px,10.8vw,51px)/1.08 Georgia,serif;letter-spacing:-.03em}
+p{margin:0}
+.terms{color:#eeefe5;font-size:15px;line-height:1.44;max-width:375px;margin:auto;text-wrap:pretty}
+form{margin:20px auto 0;width:100%;font-size:13.5px}
+.box{display:flex;align-items:center;text-align:left;gap:11px;margin:0 0 14px;color:#e6eee3;cursor:pointer;line-height:1.38}
+.box input{flex:0 0 auto;width:21px;height:21px;accent-color:#ffdc8b;margin:0}
+button,a{cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;border-radius:14px;gap:9px;font:700 16px/1.25 system-ui,-apple-system,sans-serif;min-height:52px;padding:11px}
+button{color:#172b1e;border:1px solid #fce7ae;background:linear-gradient(106deg,#ffe8ab,#f1bc58);box-shadow:0 4px 0 #8c5e23,0 9px 26px #00120d71}
+button svg{width:23px;height:23px;flex:none}
+a{margin-top:15px;font-size:14px;border:1px solid #84a99e8c;color:#f2f7ea;font-weight:600;min-height:46px}
+a:hover,.lang label:hover{background:#ffffff12}button:hover{filter:brightness(1.05)}
+.info{font-size:13px;color:#bfdbcb;line-height:1.43;margin:13px auto 0}
+details{font-size:13px;color:#c2dccf;line-height:1.46;margin:2px auto 0;text-wrap:pretty}
+summary{cursor:pointer;min-height:36px;line-height:1.4;padding:8px 0;text-decoration:underline;text-underline-offset:3px;color:#f2d699}
+details p{padding:0 3px 10px}
+@media (max-height:720px),(max-width:344px){
+ main{padding:max(env(safe-area-inset-top),10px) 15px max(env(safe-area-inset-bottom),8px)}
+ figure{margin:8px 0}.hand{height:clamp(85px,18svh,126px)}.word{font-size:23px}
+ h1{margin:3px 0 6px;font-size:clamp(32px,10vw,39px)}.terms{font-size:14px;line-height:1.35}
+ form{margin-top:13px;font-size:13px}.box{margin-bottom:12px;line-height:1.3}
+ button{min-height:46px;font-size:15px}a{margin-top:12px;min-height:43px;font-size:14px}
+ .info,details{font-size:12.5px;line-height:1.35}.info{margin-top:10px}
+}
+@media (min-width:660px) and (min-height:620px){
+ body{background:radial-gradient(ellipse at center top,#165b42 0,#052b21 52%,#031911)}
+ main{padding-block:32px}
+}
+</style></template>
+<template id="internal"><form method="post" action="https://seka.sekagames.org/go/open" autocomplete="off">
+  <input type="hidden" name="ticket" value="">
+  
+  <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 2.9 1.7 10.7c-1.6.6-1.5 1.6-.3 2l5.2 1.7L18.8 6.6c.6-.4 1-.1.5.3L9.4 16l-.3 5c.6 0 .9-.3 1.3-.7l2.6-2.6 5.4 4c.9.5 1.7.2 1.9-1.1l3.3-16c.4-1.6-.5-2.2-1.7-1.7Z"/></svg><span lang="uz">Telegramda o‘ynash</span><span lang="ru">Играть в Telegram</span></button>
+  <p class="info"><span lang="uz">Bu tugma orqali kirganda SEKA reklama manbasini 30 kungacha hisobingiz bilan bog‘laydi.</span><span lang="ru">При входе по этой кнопке SEKA связывает аккаунт с рекламой на срок до 30 дней.</span></p>
+ <input type="hidden" name="lang" value="uz"></form>
+ <a lang="uz" href="https://t.me/seka_svara_bot?start=play_uz" rel="noreferrer noopener">Kuzatuvsiz kirish</a>
+<a lang="ru" href="https://t.me/seka_svara_bot?start=play_ru" rel="noreferrer noopener">Войти без отслеживания</a>
+ <details>
+  <summary><span lang="uz">Qanday ma’lumotlar yig‘iladi?</span><span lang="ru">Какие данные учитываются?</span></summary>
+  <p><span lang="uz">SEKA reklamadan o‘tish, ro‘yxatdan o‘tish, bonus olish, birinchi o‘yin va xaridlarni hisobga oladi.</span><span lang="ru">SEKA учитывает переход по рекламе, регистрацию, получение бонуса, первую игру и покупки.</span></p>
+  
+  <p><span lang="uz">Kuzatuvni to‘xtatish uchun o‘yin botiga <bdi>/stopads</bdi> deb yozing. Kuzatuvsiz ham bonus shartlari bir xil.</span><span lang="ru">Чтобы отключить отслеживание, отправьте игровому боту команду <bdi>/stopads</bdi>. Условия бонуса одинаковы при любом выборе.</span></p>
+ </details></template>
+<template id="external"><form method="post" action="https://seka.sekagames.org/go/open" autocomplete="off">
+  <input type="hidden" name="ticket" value="">
+  <label class="box"><input type="checkbox" name="share" value="1" autocomplete="off"><span lang="uz">Reklama natijalarini baholash uchun Meta’ga ma’lumot yuborishga roziman (ixtiyoriy).</span><span lang="ru">Разрешаю передавать данные в Meta для оценки рекламы (необязательно).</span></label>
+  <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 2.9 1.7 10.7c-1.6.6-1.5 1.6-.3 2l5.2 1.7L18.8 6.6c.6-.4 1-.1.5.3L9.4 16l-.3 5c.6 0 .9-.3 1.3-.7l2.6-2.6 5.4 4c.9.5 1.7.2 1.9-1.1l3.3-16c.4-1.6-.5-2.2-1.7-1.7Z"/></svg><span lang="uz">Telegramda o‘ynash</span><span lang="ru">Играть в Telegram</span></button>
+  <p class="info"><span lang="uz">Bu tugma orqali kirganda SEKA reklama manbasini 30 kungacha hisobingiz bilan bog‘laydi.</span><span lang="ru">При входе по этой кнопке SEKA связывает аккаунт с рекламой на срок до 30 дней.</span></p>
+ <input type="hidden" name="lang" value="uz"></form>
+ <a lang="uz" href="https://t.me/seka_svara_bot?start=play_uz" rel="noreferrer noopener">Kuzatuvsiz kirish</a>
+<a lang="ru" href="https://t.me/seka_svara_bot?start=play_ru" rel="noreferrer noopener">Войти без отслеживания</a>
+ <details>
+  <summary><span lang="uz">Qanday ma’lumotlar yig‘iladi?</span><span lang="ru">Какие данные учитываются?</span></summary>
+  <p><span lang="uz">SEKA reklamadan o‘tish, ro‘yxatdan o‘tish, bonus olish, birinchi o‘yin va xaridlarni hisobga oladi.</span><span lang="ru">SEKA учитывает переход по рекламе, регистрацию, получение бонуса, первую игру и покупки.</span></p>
+  <p><span lang="uz">Roziligingiz bilan Meta’ga reklama orqali o‘tish identifikatori, brauzer haqida ma’lumot, saytning belgilarsiz asosiy manzili, hodisa va uning vaqti, tasdiqlangan xarid uchun esa summa va valyuta yuboriladi. To‘lov rekvizitlari yuborilmaydi.</span><span lang="ru">С вашего согласия Meta получит идентификатор рекламного клика, сведения о браузере, адрес сайта без меток, событие и его время, а для подтверждённой покупки ещё сумму и валюту. Платёжные реквизиты не передаются.</span></p>
+  <p><span lang="uz">Kuzatuvni to‘xtatish uchun o‘yin botiga <bdi>/stopads</bdi> deb yozing. Kuzatuvsiz ham bonus shartlari bir xil.</span><span lang="ru">Чтобы отключить отслеживание, отправьте игровому боту команду <bdi>/stopads</bdi>. Условия бонуса одинаковы при любом выборе.</span></p>
+ </details></template>
+<script>(async function attach(pages,server,launchKey){
+  if(location.origin!==pages||location.protocol!=='https:'||window.self!==window.top)return;
+  const query=new URLSearchParams(location.search);
+  if(!query.has('campaign')&&query.getAll('utm_source').length===1&&query.get('utm_source')==='meta'&&
+     query.getAll('utm_medium').length===1&&query.get('utm_medium')==='paid_social'&&
+     query.getAll('utm_campaign').length===1&&query.get('utm_campaign')==='seka_launch')query.set('campaign',launchKey);
+  const campaign=query.get('campaign');
+  if(query.getAll('campaign').length!==1||!/^[a-zA-Z0-9_-]{32}$/.test(campaign))return;
+  const endpoint=new URL('/go/'+campaign,server);
+  for(const key of ['utm_source','utm_medium','utm_content','utm_term','utm_campaign','fbclid']){
+    const value=query.get(key);
+    if(query.getAll(key).length!==1||!value)continue;
+    if(key==='fbclid'?!/^[a-zA-Z0-9._-]{1,500}$/.test(value):!/^[\p{L}\p{N} ._-]{1,80}$/u.test(value))continue;
+    endpoint.searchParams.set(key,value);
+  }
+  const ctl=new AbortController();
+  const timeout=setTimeout(()=>ctl.abort(),3500);
+  const leaving=()=>ctl.abort();
+  addEventListener('pagehide',leaving,{once:true});
+  try{
+    const response=await fetch(endpoint,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+      redirect:'error',cache:'no-store',signal:ctl.signal,headers:{Accept:'application/json'}});
+    if(!response.ok||response.redirected||response.url!==endpoint.href||
+       !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type')||''))return;
+    const data=await response.json();
+    if(ctl.signal.aborted||typeof data?.ticket!=='string'||!/^[A-Za-z0-9_-]{40,4096}$/.test(data.ticket)||
+        typeof data.canShare!=='boolean')return;
+    const share=data.canShare&&endpoint.searchParams.has('fbclid');
+    const fragment=document.getElementById(share?'external':'internal').content.cloneNode(true);
+    const form=fragment.querySelector('form');
+    if(form.action!==server+'/go/open'||form.method!=='post')return;
+    form.elements.namedItem('ticket').value=data.ticket;
+    const keepLanguage=()=>{form.elements.namedItem('lang').value=document.getElementById('ru').checked?'ru':'uz'};
+    keepLanguage();
+    document.querySelectorAll('input[name=locale]').forEach(radio=>radio.addEventListener('change',keepLanguage));
+    form.addEventListener('submit',keepLanguage);
+    const box=form.elements.namedItem('share');
+    if(box){
+      box.checked=false;
+      addEventListener('pageshow',()=>{box.checked=false});
+    }
+    const buttons=document.querySelectorAll('main > a');
+    if(buttons.length!==2||[...buttons].includes(document.activeElement))return;
+    const css=document.getElementById('appearance').content.cloneNode(true);
+    document.head.querySelector('style').replaceWith(css);
+    buttons[1].remove();
+    buttons[0].replaceWith(fragment);
+  }catch{
+    // The direct, non-tracked bot links are already visible in the original page.
+  }finally{
+    clearTimeout(timeout);
+    removeEventListener('pagehide',leaving);
+  }
+})("https://opasi2222-dev.github.io","https://seka.sekagames.org","3NejM1Huk-3WS9QOFsRe1goGShuUrRff").catch(()=>{});</script>
 </body>
 </html>
